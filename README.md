@@ -16,6 +16,14 @@
 
 > 文章发布后，把表中的「文章链接待补」替换为对应的公众号文章链接。
 
+### Day 2：new / delete 与对象生命周期
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | new/delete 调用链 | new 到底做了什么：operator new、malloc、delete[] 的完整调用链（文章链接待补） | [new-delete-chain/](new-delete-chain/) |
+| 2 | placement new | placement new：在别人的内存上构造对象，为什么必须手写析构？（文章链接待补） | [placement-new/](placement-new/) |
+| 3 | new/delete 找 bug | C++ 看代码找 bug：4 个 new/delete 的雷，你能一眼看出几个？（文章链接待补） | [new-delete-bugs/](new-delete-bugs/) |
+
 ## 目录结构
 
 ```
@@ -25,8 +33,16 @@
 ├── string-view-asan/      # Day1 次条1：string_view 悬垂与 ASan 报错
 │   ├── string_view_dangling.cpp
 │   └── string_view_fixed.cpp
-└── vector-erase-bug/      # Day1 次条2：erase 之后迭代器失效
-    └── erase_bug.cpp
+├── vector-erase-bug/      # Day1 次条2：erase 之后迭代器失效
+│   └── erase_bug.cpp
+├── new-delete-chain/      # Day2 主条：new/delete 调用链与数组 cookie
+│   ├── new_delete_demo.cpp
+│   └── default_new_malloc.cpp
+├── placement-new/         # Day2 次条1：placement new 与显式析构
+│   ├── placement_new_demo.cpp
+│   └── placement_delete_wrong.cpp
+└── new-delete-bugs/       # Day2 次条2：四个 new/delete 错误示例
+    └── bug_hunt.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
