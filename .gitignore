@@ -1,0 +1,7 @@
+# 编译产物
+*.o
+move_demo
+sv_bad
+sv_good
+erase_plain
+erase_bug

@@ -1,0 +1,38 @@
+# 行樾 · 公众号配套代码
+
+这是微信公众号「行樾」的配套代码仓库，收录每期文章的完整可运行示例。文章里的代码片段都摘自这里的源文件，代码保持发布时原样，不做改写。
+
+所有示例均在 Ubuntu 22.04、g++ 13.4.0、libstdc++、x86-64 下实际编译运行。输出中的地址每次运行都会变化，属正常现象。
+
+## 系列索引
+
+### Day 1：C++ 对象与迭代器
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 移动语义 | C++ 移动语义到底移走了什么？从 std::string 的 32 字节布局讲起（文章链接待补） | [move-semantics/](move-semantics/) |
+| 2 | string_view 与 ASan | C++ string_view 不是零拷贝：一次 ASan 抓到的悬垂指针（文章链接待补） | [string-view-asan/](string-view-asan/) |
+| 3 | vector.erase | C++ 看代码找 bug：vector.erase 之后，这个 ++it 错在哪？（文章链接待补） | [vector-erase-bug/](vector-erase-bug/) |
+
+> 文章发布后，把表中的「文章链接待补」替换为对应的公众号文章链接。
+
+## 目录结构
+
+```
+.
+├── move-semantics/        # Day1 主条：std::move 与 SSO、指针交接
+│   └── move_demo.cpp
+├── string-view-asan/      # Day1 次条1：string_view 悬垂与 ASan 报错
+│   ├── string_view_dangling.cpp
+│   └── string_view_fixed.cpp
+└── vector-erase-bug/      # Day1 次条2：erase 之后迭代器失效
+    └── erase_bug.cpp
+```
+
+每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
+
+## 编译环境
+
+- 编译器：g++ 13.4.0（C++17）
+- 平台：Ubuntu 22.04 / x86-64
+- 部分示例需要 `-fsanitize=address` 或 `-D_GLIBCXX_DEBUG`，见各目录 README。
