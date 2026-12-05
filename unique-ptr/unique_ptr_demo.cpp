@@ -122,11 +122,20 @@ UniquePtr<Tracked> make(bool fail) {
 }
 
 int main() {
+    auto no_cap = [](int* p) noexcept { std::free(p); };
+    int cap_calls = 0;
+    auto with_cap = [&cap_calls](int* p) noexcept {
+        ++cap_calls;
+        std::free(p);
+    };
+
     std::puts("[1] sizeof 与空删除器 EBO");
     std::printf("UniquePtr<int>                     %zu\n", sizeof(UniquePtr<int>));
     std::printf("UniquePtr<int, FreeDeleter>        %zu\n", sizeof(UniquePtr<int, FreeDeleter>));
     std::printf("UniquePtr<int, void(*)(int*)>      %zu\n", sizeof(UniquePtr<int, void(*)(int*)>));
     std::printf("UniquePtr<int, CountDeleter>       %zu\n", sizeof(UniquePtr<int, CountDeleter>));
+    std::printf("UniquePtr<int, lambda(no cap)>     %zu\n", sizeof(UniquePtr<int, decltype(no_cap)>));
+    std::printf("UniquePtr<int, lambda(cap int)>    %zu\n", sizeof(UniquePtr<int, decltype(with_cap)>));
 
     std::puts("[2] 移动：源指针置空");
     {
@@ -154,6 +163,12 @@ int main() {
         std::printf("  CountDeleter calls=%d\n", calls);
         UniquePtr<int, void(*)(int*)> fp((int*)std::malloc(sizeof(int)), free_int);
         *fp = 6;
+        UniquePtr<int, decltype(no_cap)> lp((int*)std::malloc(sizeof(int)), no_cap);
+        *lp = 8;
+        UniquePtr<int, decltype(with_cap)> lc((int*)std::malloc(sizeof(int)), with_cap);
+        *lc = 9;
+        lc.reset();
+        std::printf("  lambda deleter calls=%d\n", cap_calls);
     }
 
     std::puts("[5] release / reset / 异常安全");
