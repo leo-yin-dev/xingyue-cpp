@@ -24,6 +24,14 @@
 | 2 | placement new | placement new：在别人的内存上构造对象，为什么必须手写析构？（文章链接待补） | [placement-new/](placement-new/) |
 | 3 | new/delete 找 bug | C++ 看代码找 bug：4 个 new/delete 的雷，你能一眼看出几个？（文章链接待补） | [new-delete-bugs/](new-delete-bugs/) |
 
+### Day 3：智能指针
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 手写 unique_ptr | 手写 unique_ptr：RAII、移动语义、删除器 80 行完整实现（文章链接待补） | [unique-ptr/](unique-ptr/) |
+| 2 | shared_ptr 循环引用 | shared_ptr 循环引用：一个 20 行的内存泄漏现场（文章链接待补） | [shared-ptr-cycle/](shared-ptr-cycle/) |
+| 3 | make_shared 与控制块 | make_shared 和 shared_ptr(new T) 差在哪？从控制块内存布局讲起（文章链接待补） | [make-shared-control-block/](make-shared-control-block/) |
+
 ## 目录结构
 
 ```
@@ -41,8 +49,14 @@
 ├── placement-new/         # Day2 次条1：placement new 与显式析构
 │   ├── placement_new_demo.cpp
 │   └── placement_delete_wrong.cpp
-└── new-delete-bugs/       # Day2 次条2：四个 new/delete 错误示例
-    └── bug_hunt.cpp
+├── new-delete-bugs/       # Day2 次条2：四个 new/delete 错误示例
+│   └── bug_hunt.cpp
+├── unique-ptr/            # Day3 主条：手写 unique_ptr、EBO、数组特化
+│   └── unique_ptr_demo.cpp
+├── shared-ptr-cycle/      # Day3 次条1：shared_ptr 循环引用与 weak_ptr 修法
+│   └── cycle_demo.cpp
+└── make-shared-control-block/  # Day3 次条2：make_shared 分配次数与控制块
+    └── make_shared_demo.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
