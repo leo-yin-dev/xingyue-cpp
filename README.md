@@ -57,6 +57,14 @@
 | 2 | recv 返回值语义 | recv 返回 0 不是没数据：一个 0 字节 read 背后的 3 种结局（文章链接待补） | [recv-semantics/](recv-semantics/) |
 | 3 | struct 对齐与字节序 | 协议头多写 4 个字节，为什么抓包对不上？struct 对齐与网络字节序的连环坑（文章链接待补） | [wire-format/](wire-format/) |
 
+### Day 7：阻塞 socket 与 C10K
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 阻塞模型与 C10K | 1 个客户端不读数据，为什么整个服务器都卡住？阻塞 socket 的 C10K 死局（文章链接待补） | [blocking-server/](blocking-server/) |
+| 2 | TIME_WAIT 与端口复用 | SO_REUSEADDR 到底解决了什么？TIME_WAIT 下 bind 失败的 60 秒（文章链接待补） | [so-reuseaddr/](so-reuseaddr/) |
+| 3 | send 与发送缓冲 | send 返回成功，数据就一定发出去了吗？8KB 发送缓冲区的“假成功”（文章链接待补） | [send-buffer/](send-buffer/) |
+
 ## 目录结构
 
 ```
@@ -103,8 +111,16 @@
 │   └── framing_test.cpp
 ├── recv-semantics/        # Day6 次条1：recv 的四种返回值与 poll 循环
 │   └── recv_cases.cpp
-└── wire-format/           # Day6 次条2：struct 对齐、htonl 与线上字节序
-    └── wire_format.cpp
+├── wire-format/           # Day6 次条2：struct 对齐、htonl 与线上字节序
+│   └── wire_format.cpp
+├── blocking-server/       # Day7 主条：单线程/线程阻塞 echo、慢客户端与压测
+│   ├── blocking_echo.cpp
+│   ├── slow_client.cpp
+│   └── bench.sh
+├── so-reuseaddr/          # Day7 次条1：TIME_WAIT、SO_REUSEADDR 与 SO_REUSEPORT
+│   └── reuseaddr.cpp
+└── send-buffer/           # Day7 次条2：send 返回值、SO_SNDBUF 与 TIOCOUTQ
+    └── send_buffer.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
