@@ -33,6 +33,14 @@
 | 3 | shared_ptr 循环引用 | shared_ptr 循环引用：一个 20 行的内存泄漏现场（文章链接待补） | [shared-ptr-cycle/](shared-ptr-cycle/) |
 | 4 | make_shared 与控制块 | make_shared 和 shared_ptr(new T) 差在哪？从控制块内存布局讲起（文章链接待补） | [make-shared-control-block/](make-shared-control-block/) |
 
+### Day 4：移动语义
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 右值引用与完美转发 | C++ 移动语义：右值引用、std::move、完美转发到底怎么用（文章链接待补） | [move-semantics-deep/](move-semantics-deep/) |
+| 2 | moved-from 状态 | std::move 之后对象还能用吗？一个被忽略的标准细节（文章链接待补） | [moved-from-state/](moved-from-state/) |
+| 3 | return std::move 与 NRVO | 这段“优化”过的字符串拼接，为什么反而慢了 3 倍？（文章链接待补） | [return-move-nrvo/](return-move-nrvo/) |
+
 ## 目录结构
 
 ```
@@ -58,8 +66,14 @@
 │   └── unique_ptr_demo.cpp
 ├── shared-ptr-cycle/      # Day3 次条2：shared_ptr 循环引用与 weak_ptr 修法
 │   └── cycle_demo.cpp
-└── make-shared-control-block/  # Day3 次条3：make_shared 分配次数与控制块
-    └── make_shared_demo.cpp
+├── make-shared-control-block/  # Day3 次条3：make_shared 分配次数与控制块
+│   └── make_shared_demo.cpp
+├── move-semantics-deep/   # Day4 主条：引用折叠、Rule of Five、noexcept、完美转发
+│   └── move_semantics_demo.cpp
+├── moved-from-state/      # Day4 次条1：moved-from 状态与 SSO/堆移动成本
+│   └── moved_from_state.cpp
+└── return-move-nrvo/      # Day4 次条2：return std::move、NRVO 与 O(n²) 拼接
+    └── return_move_nrvo.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
