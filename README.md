@@ -49,6 +49,14 @@
 | 2 | backlog 与两个队列 | listen(fd, 128) 不是“最多 128 个连接”：backlog 满了，内核先丢 ACK 还是发 RST？（文章链接待补） | [tcp-backlog/](tcp-backlog/) |
 | 3 | 半关闭与 RST | close 之后还能收到数据？shutdown(SHUT_WR) 与 close 的 1 个关键差别（文章链接待补） | [half-close/](half-close/) |
 
+### Day 6：粘包与私有协议设计
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 长度前缀与流式解码 | TCP 根本不认识“消息”：一个 4 字节长度头如何终结粘包与半包（文章链接待补） | [tcp-framing/](tcp-framing/) |
+| 2 | recv 返回值语义 | recv 返回 0 不是没数据：一个 0 字节 read 背后的 3 种结局（文章链接待补） | [recv-semantics/](recv-semantics/) |
+| 3 | struct 对齐与字节序 | 协议头多写 4 个字节，为什么抓包对不上？struct 对齐与网络字节序的连环坑（文章链接待补） | [wire-format/](wire-format/) |
+
 ## 目录结构
 
 ```
@@ -87,8 +95,16 @@
 │   └── burst_client.cpp
 ├── tcp-backlog/           # Day5 次条1：backlog 四组对照与 ListenOverflows
 │   └── backlog_probe.cpp
-└── half-close/            # Day5 次条2：shutdown(SHUT_WR) 与 close 的 FIN/RST
-    └── half_close.cpp
+├── half-close/            # Day5 次条2：shutdown(SHUT_WR) 与 close 的 FIN/RST
+│   └── half_close.cpp
+├── tcp-framing/           # Day6 主条：12 字节协议头、CRC32 与流式解码器
+│   ├── protocol.hpp
+│   ├── protocol.cpp
+│   └── framing_test.cpp
+├── recv-semantics/        # Day6 次条1：recv 的四种返回值与 poll 循环
+│   └── recv_cases.cpp
+└── wire-format/           # Day6 次条2：struct 对齐、htonl 与线上字节序
+    └── wire_format.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
