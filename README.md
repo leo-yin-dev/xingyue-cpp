@@ -41,6 +41,14 @@
 | 2 | moved-from 状态 | std::move 之后对象还能用吗？一个被忽略的标准细节（文章链接待补） | [moved-from-state/](moved-from-state/) |
 | 3 | return std::move 与 NRVO | 这段“优化”过的字符串拼接，为什么反而慢了 3 倍？（文章链接待补） | [return-move-nrvo/](return-move-nrvo/) |
 
+### Day 5：TCP 连接生命周期
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 全连接队列与握手 | 为什么 connect 成功了，服务端却像没收到？TCP 全连接队列与 3 次握手的错位（文章链接待补） | [tcp-lifecycle/](tcp-lifecycle/) |
+| 2 | backlog 与两个队列 | listen(fd, 128) 不是“最多 128 个连接”：backlog 满了，内核先丢 ACK 还是发 RST？（文章链接待补） | [tcp-backlog/](tcp-backlog/) |
+| 3 | 半关闭与 RST | close 之后还能收到数据？shutdown(SHUT_WR) 与 close 的 1 个关键差别（文章链接待补） | [half-close/](half-close/) |
+
 ## 目录结构
 
 ```
@@ -72,8 +80,15 @@
 │   └── move_semantics_demo.cpp
 ├── moved-from-state/      # Day4 次条1：moved-from 状态与 SSO/堆移动成本
 │   └── moved_from_state.cpp
-└── return-move-nrvo/      # Day4 次条2：return std::move、NRVO 与 O(n²) 拼接
-    └── return_move_nrvo.cpp
+├── return-move-nrvo/      # Day4 次条2：return std::move、NRVO 与 O(n²) 拼接
+│   └── return_move_nrvo.cpp
+├── tcp-lifecycle/         # Day5 主条：全连接队列、connect/accept 错位
+│   ├── tcp_state.cpp
+│   └── burst_client.cpp
+├── tcp-backlog/           # Day5 次条1：backlog 四组对照与 ListenOverflows
+│   └── backlog_probe.cpp
+└── half-close/            # Day5 次条2：shutdown(SHUT_WR) 与 close 的 FIN/RST
+    └── half_close.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
