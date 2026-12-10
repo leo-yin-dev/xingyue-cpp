@@ -2,7 +2,7 @@
 
 这是微信公众号「行樾」的配套代码仓库，收录每期文章的完整可运行示例。文章里的代码片段都摘自这里的源文件，代码保持发布时原样，不做改写。
 
-所有示例均在 Ubuntu 22.04、g++ 13.4.0、libstdc++、x86-64 下实际编译运行。输出中的地址每次运行都会变化，属正常现象。
+所有示例均在 Ubuntu 22.04 / 24.04、g++ 13.x、libstdc++、x86-64 下实际编译运行。输出中的地址每次运行都会变化，属正常现象。
 
 ## 系列索引
 
@@ -65,6 +65,22 @@
 | 2 | TIME_WAIT 与端口复用 | SO_REUSEADDR 到底解决了什么？TIME_WAIT 下 bind 失败的 60 秒（文章链接待补） | [so-reuseaddr/](so-reuseaddr/) |
 | 3 | send 与发送缓冲 | send 返回成功，数据就一定发出去了吗？8KB 发送缓冲区的“假成功”（文章链接待补） | [send-buffer/](send-buffer/) |
 
+### Day 8：select 与 poll
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 1024 位位图与第 1025 个 fd | select 的 1024 上限不是传说：第 1025 个连接为什么直接崩（文章链接待补） | [select-poll/](select-poll/) |
+| 2 | fd_set 位图与参数坑 | fd_set 是位图不是数组：select 三个参数最常见的 2 种写错（文章链接待补） | [fdset-bitmap/](fdset-bitmap/) |
+| 3 | poll 与扫描成本 | poll 比 select 强在哪？把 1000 个 fd 的扫描摊开算一遍（文章链接待补） | [poll-vs-select/](poll-vs-select/) |
+
+### Day 9：epoll 原理与实战
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 红黑树、就绪链表与回调 | epoll 快不是因为“事件驱动”：红黑树、就绪链表和回调的真实分工（文章链接待补） | [epoll-server/](epoll-server/) |
+| 2 | ET 与 EAGAIN | epoll ET 模式少一次唤醒，为什么你的服务器却卡死了？（文章链接待补） | [epoll-et-drain/](epoll-et-drain/) |
+| 3 | epoll_wait 返回值与惊群 | epoll_wait 返回 0 是出错了吗？超时、EINTR 和惊群的 3 种真相（文章链接待补） | [epoll-wait-cases/](epoll-wait-cases/) |
+
 ## 目录结构
 
 ```
@@ -119,14 +135,33 @@
 │   └── bench.sh
 ├── so-reuseaddr/          # Day7 次条1：TIME_WAIT、SO_REUSEADDR 与 SO_REUSEPORT
 │   └── reuseaddr.cpp
-└── send-buffer/           # Day7 次条2：send 返回值、SO_SNDBUF 与 TIOCOUTQ
-    └── send_buffer.cpp
+├── send-buffer/           # Day7 次条2：send 返回值、SO_SNDBUF 与 TIOCOUTQ
+│   └── send_buffer.cpp
+├── select-poll/           # Day8 主条：1024 位位图、第 1025 个 fd 与 poll echo
+│   ├── select_echo.cpp
+│   ├── poll_echo.cpp
+│   ├── conn_bench.cpp
+│   └── fd_limit.cpp
+├── fdset-bitmap/          # Day8 次条1：fd_set 位图与 select 参数两种写错
+│   └── fdset_demo.cpp
+├── poll-vs-select/        # Day8 次条2：1000 个空闲 fd 的 select/poll 扫描成本
+│   └── poll_scan.cpp
+├── epoll-server/          # Day9 主条：epoll echo、1 万空闲连接压测
+│   ├── epoll_echo.cpp
+│   ├── conn_stress.cpp
+│   └── bench.sh
+├── epoll-et-drain/        # Day9 次条1：ET 只读一次 vs 读到 EAGAIN
+│   ├── et_bug.cpp
+│   ├── et_fixed.cpp
+│   └── et_client.cpp
+└── epoll-wait-cases/      # Day9 次条2：timeout、EINTR 与惊群对照
+    └── epoll_wait_cases.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
 
 ## 编译环境
 
-- 编译器：g++ 13.4.0（C++17）
-- 平台：Ubuntu 22.04 / x86-64
+- 编译器：g++ 13.x（C++17）
+- 平台：Ubuntu 22.04 / 24.04 / x86-64
 - 部分示例需要 `-fsanitize=address` 或 `-D_GLIBCXX_DEBUG`，见各目录 README。
