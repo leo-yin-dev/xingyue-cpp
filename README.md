@@ -111,6 +111,14 @@
 | 2 | metadata 编码 | GGUF 的 metadata 用什么类型编码？strings 命令看不到的细节（文章链接待补） | [gguf-format/](gguf-format/) |
 | 3 | 解析器找 bug | 看代码找 bug｜offset 是相对文件头还是 data section？三个解析器都栽在这（文章链接待补） | [gguf-format/](gguf-format/) |
 
+### Day 32：防御式 GGUF 解析器与坏文件
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 手写解析器 | 281 行手写 gguf_inspect：从 mmap 里把 291 个 tensor 捞出来（文章链接待补） | [gguf-parser/](gguf-parser/) |
+| 2 | 坏文件全家桶 | 截断 1MB、改 magic、改 offset：坏 GGUF 文件怎么让解析器崩掉（文章链接待补） | [gguf-parser/](gguf-parser/) |
+| 3 | mmap 与缺页 | 面试深挖｜mmap 一个 469MB 文件为什么瞬间返回？page fault 与虚拟地址空间（文章链接待补） | [gguf-parser/](gguf-parser/) |
+
 ## 目录结构
 
 ```
@@ -209,11 +217,17 @@
 ├── gqa-budget/           # Day30 次条2：GQA/MQA 的 KV 账单与读带宽实测
 │   ├── gqa_budget.cpp
 │   └── gqa_bench.cpp
-└── gguf-format/          # Day31：GGUF 解析、最小 GGUF 生成与布局图
-    ├── gguf_dump.cpp
-    ├── make_tiny_gguf.py
-    ├── gen_gguf_layout.py
-    └── gguf-layout.png
+├── gguf-format/          # Day31：GGUF 解析、最小 GGUF 生成与布局图
+│   ├── gguf_dump.cpp
+│   ├── make_tiny_gguf.py
+│   ├── gen_gguf_layout.py
+│   └── gguf-layout.png
+└── gguf-parser/          # Day32：防御式解析器、坏文件回归、mmap 缺页实测
+    ├── gguf_inspect.cpp
+    ├── naive_parser.cpp
+    ├── make_corrupt.py
+    ├── test_corrupt.sh
+    └── mmap_cost.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
