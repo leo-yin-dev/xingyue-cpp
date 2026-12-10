@@ -89,6 +89,14 @@
 | 2 | 无 GPU 编译 | 没有 GPU 编译 llama.cpp：CMake 只要盯这 4 个选项（文章链接待补） | [llama-build/](llama-build/) |
 | 3 | Q4 与 Q8 量化对照 | Q4_K_M 比 Q8_0 小 27%，为什么生成速度只快 6%？（文章链接待补） | [quant-speed/](quant-speed/) |
 
+### Day 30：KV Cache 账本与 GQA
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | KV Cache 单价实测 | 2K 上下文占 24MB，32K 就要 384MB：KV Cache 的 12KB 单价是怎么算出来的（文章链接待补） | [kv-cache-cost/](kv-cache-cost/) |
+| 2 | 无缓存重算对照 | 每生成一个 token 都重算全句？KV Cache 把 1K 上下文的重复计算砍掉 99%（文章链接待补） | [kv-recompute/](kv-recompute/) |
+| 3 | GQA 深挖 | 面试深挖｜14 个 Q 头只留 2 组 KV：GQA 省的 7 倍到底省在哪（文章链接待补） | [gqa-budget/](gqa-budget/) |
+
 ## 目录结构
 
 ```
@@ -171,9 +179,16 @@
 ├── llama-build/           # Day29 次条1：无 GPU 编译 llama.cpp 的四个选项
 │   ├── build_cpu.sh
 │   └── check_flags.cpp
-└── quant-speed/           # Day29 次条2：Q4_K_M 与 Q8_0 速度/反量化对照
-    ├── bench_q4_q8.sh
-    └── dequant_cost.cpp
+├── quant-speed/          # Day29 次条2：Q4_K_M 与 Q8_0 速度/反量化对照
+│   ├── bench_q4_q8.sh
+│   └── dequant_cost.cpp
+├── kv-cache-cost/        # Day30 主条：-c 扫描 RSS 斜率，量出 12KB/token
+│   └── kv_rss_sweep.sh
+├── kv-recompute/         # Day30 次条1：no-cache vs KV Cache 重算对照
+│   └── recompute.cpp
+└── gqa-budget/           # Day30 次条2：GQA/MQA 的 KV 账单与读带宽实测
+    ├── gqa_budget.cpp
+    └── gqa_bench.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
