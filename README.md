@@ -103,6 +103,14 @@
 | 2 | 无缓存重算对照 | 每生成一个 token 都重算全句？KV Cache 把 1K 上下文的重复计算砍掉 99%（文章链接待补） | [kv-recompute/](kv-recompute/) |
 | 3 | GQA 深挖 | 面试深挖｜14 个 Q 头只留 2 组 KV：GQA 省的 7 倍到底省在哪（文章链接待补） | [gqa-budget/](gqa-budget/) |
 
+### Day 31：GGUF 文件格式拆解
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | GGUF 字节布局 | GGUF 不是“一个模型文件”：4 字节 magic 后面，藏着 7 种量化块（文章链接待补） | [gguf-format/](gguf-format/) |
+| 2 | metadata 编码 | GGUF 的 metadata 用什么类型编码？strings 命令看不到的细节（文章链接待补） | [gguf-format/](gguf-format/) |
+| 3 | 解析器找 bug | 看代码找 bug｜offset 是相对文件头还是 data section？三个解析器都栽在这（文章链接待补） | [gguf-format/](gguf-format/) |
+
 ## 目录结构
 
 ```
@@ -198,9 +206,14 @@
 │   └── kv_rss_sweep.sh
 ├── kv-recompute/         # Day30 次条1：no-cache vs KV Cache 重算对照
 │   └── recompute.cpp
-└── gqa-budget/           # Day30 次条2：GQA/MQA 的 KV 账单与读带宽实测
-    ├── gqa_budget.cpp
-    └── gqa_bench.cpp
+├── gqa-budget/           # Day30 次条2：GQA/MQA 的 KV 账单与读带宽实测
+│   ├── gqa_budget.cpp
+│   └── gqa_bench.cpp
+└── gguf-format/          # Day31：GGUF 解析、最小 GGUF 生成与布局图
+    ├── gguf_dump.cpp
+    ├── make_tiny_gguf.py
+    ├── gen_gguf_layout.py
+    └── gguf-layout.png
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
