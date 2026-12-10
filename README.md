@@ -127,6 +127,14 @@
 | 2 | 逐块误差分布 | 把一个 tensor 从 Q4_K 反量化回 fp16，重建误差长什么样？（文章链接待补） | [quant-error/](quant-error/) |
 | 3 | 量化速度面试 | 面试深挖｜量化省的是带宽不是算力：为什么 5-bit 反而比 8-bit 慢 33%？（文章链接待补） | [quant-error/](quant-error/) |
 
+### Day 34：PagedAttention（一）预留浪费
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 预留浪费模型 | 每个请求都按 2048 预留 KV：为什么 8 个并发就把 8GB 吃满？（文章链接待补） | [paged-attention/](paged-attention/) |
+| 2 | 分布敏感性 | 按 max_len 预留错在哪？三种请求长度分布下的浪费率（文章链接待补） | [paged-attention/](paged-attention/) |
+| 3 | 概念辨析 | 面试深挖｜PagedAttention 解决的是内存管理还是注意力算法？（文章链接待补） | [paged-attention/](paged-attention/) |
+
 ## 目录结构
 
 ```
@@ -225,6 +233,11 @@
 ├── gqa-budget/           # Day30 次条2：GQA/MQA 的 KV 账单与读带宽实测
 │   ├── gqa_budget.cpp
 │   └── gqa_bench.cpp
+├── paged-attention/      # Day34：预留浪费模拟、三种分布与分页块表对照
+│   ├── reserve_sim.cpp
+│   ├── gen_reserve_chart.py
+│   ├── uniform.csv
+│   └── reserve-waste.png
 ├── quant-error/          # Day33：量化误差、逐块 RMSE 分布与反量化速度
 │   ├── quant_err.cpp
 │   ├── gen_quant_err.py
