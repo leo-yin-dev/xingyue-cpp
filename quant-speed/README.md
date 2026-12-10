@@ -21,7 +21,32 @@ Q4_K_M 4 threads: pp512 94.34 ± 13.37 t/s, tg128 39.68 ± 4.35 t/s
 Q8_0   4 threads: pp512 175.63 ± 12.34 t/s, tg128 37.50 ± 0.28 t/s
 ```
 
-同一配置多轮会波动（这台虚拟机共享宿主机资源），Q4 的 pp512 在别的轮次测到过 145 t/s；decode 稳定在 39–43 t/s 区间。结论不变：文件小 27%，decode 只快 6%，预填充反而 Q8 快 86%。
+## 张量构成与 BPW：27% 差额的出处
+
+`llama-cli -v` 加载日志（Q4_K_M）：
+
+```text
+llama_model_loader: loaded meta data with 26 key-value pairs
+                    and 291 tensors (version GGUF V3 (latest))
+llama_model_loader: - type  f32:  121 tensors
+llama_model_loader: - type q5_0:  133 tensors
+llama_model_loader: - type q8_0:   13 tensors
+llama_model_loader: - type q4_K:   12 tensors
+llama_model_loader: - type q6_K:   12 tensors
+print_info: file size   = 462.96 MiB (6.16 BPW)
+print_info: model params          = 630.17 M
+```
+
+Q8_0：
+
+```text
+llama_model_loader: - type  f32:  121 tensors
+llama_model_loader: - type q8_0:  170 tensors
+```
+
+Q4_K_M 名字里的 4 只是主体风格：291 个张量里 q4_K 只有 12 个，133 个 q5_0、12 个 q6_K、13 个 q8_0、121 个 f32，平均 6.16 bit/权重。Q8_0 全为 q8_0 张量，按 645MiB 反推约 8.6 bit/权重。6.16 : 8.6 ≈ 0.72，正好对上文件小 27%——"Q4 比 Q8 小一半"是错觉。
+
+同一配置多轮会波动（这台虚拟机共享宿主机资源），Q4 的 pp512 在别的轮次测到过 134–145 t/s；decode 稳定在 38–43 t/s 区间。结论不变：文件小 27%，decode 只快 6%，预填充反而 Q8 快 86%。
 
 ## dequant_cost.cpp：反量化微基准
 
