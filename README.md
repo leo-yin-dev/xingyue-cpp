@@ -6,6 +6,12 @@
 
 ## 系列索引
 
+### 导览（Day 00）：AI Infra 全景
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 0 | 第二季导览 | AI Infra 是什么？一张图看懂模型从文件到 token 的旅程（文章链接待补） | [season-map/](season-map/) |
+
 ### Day 1：C++ 对象与迭代器
 
 | # | 主题 | 文章 | 代码 |
@@ -101,6 +107,12 @@
 
 ```
 .
+├── season-map/           # Day00 导览：三张图（全景/生命周期/岗位）+ 22 讲课程表
+│   ├── gen_diagrams.py
+│   ├── ai-infra-map.png
+│   ├── request-lifecycle.png
+│   ├── jobs-map.png
+│   └── courses.md
 ├── move-semantics/        # Day1 主条：std::move 与 SSO、指针交接
 │   └── move_demo.cpp
 ├── string-view-asan/      # Day1 次条1：string_view 悬垂与 ASan 报错
