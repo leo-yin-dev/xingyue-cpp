@@ -81,6 +81,14 @@
 | 2 | ET 与 EAGAIN | epoll ET 模式少一次唤醒，为什么你的服务器却卡死了？（文章链接待补） | [epoll-et-drain/](epoll-et-drain/) |
 | 3 | epoll_wait 返回值与惊群 | epoll_wait 返回 0 是出错了吗？超时、EINTR 和惊群的 3 种真相（文章链接待补） | [epoll-wait-cases/](epoll-wait-cases/) |
 
+### Day 29：AI Infra 第二季开篇——CPU 推理基线
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | llama.cpp 与 CPU 推理 | 没有显卡，Qwen 怎么在 4 核 CPU 上跑起来？llama.cpp 的 mmap、量化与线程账本（文章链接待补） | [llama-cpu-baseline/](llama-cpu-baseline/) |
+| 2 | 无 GPU 编译 | 没有 GPU 编译 llama.cpp：CMake 只要盯这 4 个选项（文章链接待补） | [llama-build/](llama-build/) |
+| 3 | Q4 与 Q8 量化对照 | Q4_K_M 比 Q8_0 小 27%，为什么生成速度只快 6%？（文章链接待补） | [quant-speed/](quant-speed/) |
+
 ## 目录结构
 
 ```
@@ -154,8 +162,18 @@
 │   ├── et_bug.cpp
 │   ├── et_fixed.cpp
 │   └── et_client.cpp
-└── epoll-wait-cases/      # Day9 次条2：timeout、EINTR 与惊群对照
-    └── epoll_wait_cases.cpp
+├── epoll-wait-cases/      # Day9 次条2：timeout、EINTR 与惊群对照
+│   └── epoll_wait_cases.cpp
+├── llama-cpu-baseline/    # Day29 主条：Qwen CPU 推理、线程扩展与 RSS
+│   ├── run_qwen.py
+│   ├── bench_threads.py
+│   └── mem_profile.sh
+├── llama-build/           # Day29 次条1：无 GPU 编译 llama.cpp 的四个选项
+│   ├── build_cpu.sh
+│   └── check_flags.cpp
+└── quant-speed/           # Day29 次条2：Q4_K_M 与 Q8_0 速度/反量化对照
+    ├── bench_q4_q8.sh
+    └── dequant_cost.cpp
 ```
 
 每个目录下的 README 都有对应的编译命令、运行方式和示例说明。
