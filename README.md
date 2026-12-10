@@ -119,6 +119,14 @@
 | 2 | 坏文件全家桶 | 截断 1MB、改 magic、改 offset：坏 GGUF 文件怎么让解析器崩掉（文章链接待补） | [gguf-parser/](gguf-parser/) |
 | 3 | mmap 与缺页 | 面试深挖｜mmap 一个 469MB 文件为什么瞬间返回？page fault 与虚拟地址空间（文章链接待补） | [gguf-parser/](gguf-parser/) |
 
+### Day 33：量化块解剖与误差
+
+| # | 主题 | 文章 | 代码 |
+| --- | --- | --- | --- |
+| 1 | 量化误差实测 | Q4_0 的 32 个权重共用一个 scale，误差为什么没把模型毁掉？（文章链接待补） | [quant-error/](quant-error/) |
+| 2 | 逐块误差分布 | 把一个 tensor 从 Q4_K 反量化回 fp16，重建误差长什么样？（文章链接待补） | [quant-error/](quant-error/) |
+| 3 | 量化速度面试 | 面试深挖｜量化省的是带宽不是算力：为什么 5-bit 反而比 8-bit 慢 33%？（文章链接待补） | [quant-error/](quant-error/) |
+
 ## 目录结构
 
 ```
@@ -217,6 +225,13 @@
 ├── gqa-budget/           # Day30 次条2：GQA/MQA 的 KV 账单与读带宽实测
 │   ├── gqa_budget.cpp
 │   └── gqa_bench.cpp
+├── quant-error/          # Day33：量化误差、逐块 RMSE 分布与反量化速度
+│   ├── quant_err.cpp
+│   ├── gen_quant_err.py
+│   ├── block_dump.py
+│   ├── q4k_blocks.csv
+│   ├── q6k_blocks.csv
+│   └── quant-rmse-dist.png
 ├── gguf-format/          # Day31：GGUF 解析、最小 GGUF 生成与布局图
 │   ├── gguf_dump.cpp
 │   ├── make_tiny_gguf.py
