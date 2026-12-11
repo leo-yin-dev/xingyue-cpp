@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1000px; height: 1250px; background: #0B0F17; overflow: hidden;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #F4F7FC; position: relative;
+  }
+  svg { position: absolute; inset: 0; }
+  .center {
+    position: absolute; left: 270px; top: 48px; width: 460px; padding: 24px 20px;
+    border: 3px solid #22D3EE; border-radius: 20px; background: #0E2230; text-align: center;
+  }
+  .center h1 { font-size: 38px; font-weight: 700; letter-spacing: 1px; }
+  .center p { margin-top: 10px; font-size: 27px; color: #22D3EE; }
+  .card {
+    position: absolute; width: 460px; padding: 24px 26px 24px 34px;
+    background: #101A2C; border: 1px solid #1F3350; border-radius: 16px;
+  }
+  .card .bar {
+    position: absolute; left: 0; top: 20px; bottom: 20px; width: 8px;
+    border-radius: 0 4px 4px 0; background: #22D3EE;
+  }
+  .card h2 { font-size: 34px; font-weight: 700; }
+  .card .range { margin-top: 6px; font-size: 28px; color: #22D3EE; font-weight: 600; }
+  .card ul { margin-top: 12px; list-style: none; }
+  .card li { font-size: 29px; line-height: 1.5; color: #8FA3BC; }
+  .note { position: absolute; left: 50px; bottom: 60px; font-size: 26px; color: #8FA3BC; }
+  .footer-l, .footer-r { position: absolute; bottom: 16px; font-size: 24px; color: #8FA3BC; }
+  .footer-l { left: 50px; }
+  .footer-r { right: 50px; font-family: Menlo, monospace; }
+</style>
+</head>
+<body>
+<svg width="1000" height="1250">
+  <path d="M500 195 V715" stroke="#166072" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M500 245 C500 292, 260 285, 260 320" stroke="#166072" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M500 245 C500 292, 740 285, 740 320" stroke="#166072" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M500 715 H260 V760" stroke="#166072" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 715 H740 V760" stroke="#166072" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+<div class="center">
+  <h1>AI Infra 与无卡 CUDA</h1>
+  <p>22 讲 · 4 段 · 从加载到服务</p>
+</div>
+
+<div class="card" style="left:30px; top:320px;">
+  <div class="bar"></div>
+  <h2>推理地基</h2>
+  <div class="range">第 1–7 讲</div>
+  <ul>
+    <li>mmap / 缺页</li>
+    <li>GGUF / 量化（BPW）</li>
+    <li>KV Cache / GQA</li>
+    <li>PagedAttention</li>
+  </ul>
+</div>
+
+<div class="card" style="left:510px; top:320px;">
+  <div class="bar"></div>
+  <h2>无卡 CUDA</h2>
+  <div class="range">第 8–15 讲</div>
+  <ul>
+    <li>PTX / cubin</li>
+    <li>SIMT / warp divergence</li>
+    <li>bank conflict</li>
+    <li>coalescing / cache line</li>
+    <li>GEMM / FFmpeg 硬解</li>
+  </ul>
+</div>
+
+<div class="card" style="left:30px; top:760px;">
+  <div class="bar"></div>
+  <h2>性能与服务</h2>
+  <div class="range">第 16–18 讲</div>
+  <ul>
+    <li>roofline / 带宽</li>
+    <li>perf 火焰图 / off-CPU</li>
+    <li>无 root 排障（gprof）</li>
+  </ul>
+</div>
+
+<div class="card" style="left:510px; top:760px;">
+  <div class="bar"></div>
+  <h2>服务收口</h2>
+  <div class="range">第 19–22 讲</div>
+  <ul>
+    <li>连续批处理</li>
+    <li>前缀缓存 / COW</li>
+    <li>容量规划</li>
+    <li>最小服务骨架</li>
+  </ul>
+</div>
+
+<div class="note">关键词只要求混个脸熟——每一讲都会用实测拆开其中一个。</div>
+<div class="footer-l">行樾 · 第二季 · AI Infra 与无卡 CUDA</div>
+<div class="footer-r">01 / 03</div>
+</body>
+</html>

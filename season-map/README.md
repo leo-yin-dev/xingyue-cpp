@@ -6,20 +6,26 @@
 
 | 文件 | 说明 |
 |---|---|
-| ai-infra-map.png | 22 讲地图：四段的讲号与主题（极简风） |
+| ai-infra-map.png | 22 讲思维导图：中心节点 + 四段分支（第 1–7 / 8–15 / 16–18 / 19–22 讲与关键词），3000×3750 |
+| mindmap.html | 思维导图源文件（1000×1250 逻辑画布，HTML + CSS + SVG） |
+| render_mindmap.sh | 用 headless Chrome 3x 截图把 mindmap.html 渲染成 ai-infra-map.png，并同步到 vault |
 | request-lifecycle.png | 一个请求的六步（极简风） |
 | jobs-map.png | 三类岗位与对应讲号（极简风） |
-| gen_diagrams.py | 三张图的生成脚本（PIL；纯色底、无网格、最小字号 24px） |
+| gen_diagrams.py | 后两张图的生成脚本（PIL；纯色底、无网格、最小字号 24px） |
 | courses.md | 第二季 23 讲课表（讲号/日期/标题/仓库目录） |
 | kv_bill.cpp | 四块内存账速算器（C++17，零依赖；权重 + KV + 计算缓冲 + 运行时 → 合计） |
 
 ## 重新生成图
 
 ```bash
+# 思维导图：改 mindmap.html 后重截图（1000x1250 逻辑画布，3x = 3000x3750）
+./render_mindmap.sh
+
+# 请求六步 / 三类岗位：PIL 生成
 python3 gen_diagrams.py
 ```
 
-依赖 Python 3 + Pillow；字体路径在脚本顶部（macOS 的 Hiragino Sans GB / Menlo），Linux 上换成 Noto Sans CJK 即可。图只在本机生成，读者不需要运行 Python。
+思维导图依赖 Chrome（路径可用 `CHROME=` 覆盖）；PIL 脚本依赖 Python 3 + Pillow，字体路径在脚本顶部（macOS 的 Hiragino Sans GB / Menlo），Linux 上换成 Noto Sans CJK 即可。图只在本机生成，读者不需要运行这些脚本。
 
 ## 说明
 

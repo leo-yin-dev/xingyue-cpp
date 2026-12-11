@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""第二季第 0 讲三张极简图：22 讲地图 / 请求六步 / 三类岗位。
+"""第二季第 0 讲的两张极简图：请求六步 / 三类岗位。
+
+22 讲地图是 mindmap.html 的 3x Chrome 截图（3000x3750），用 render_mindmap.sh 重新生成，
+不归本脚本管——避免列表版把思维导图覆盖掉。
 
 规范：纯色底、无网格、一图一个观点、1080 宽、图内最小字号 24px。
 输出 PNG 到 插图/第二季/00-intro/。
@@ -55,22 +58,6 @@ def rows(d, items, y, row_h=104):
     return y
 
 
-def diagram_map():
-    W, H = 1080, 680
-    im, d = canvas(W, H)
-    header(d, "22 讲地图", "四段，把推理链路从加载拆到服务")
-    items = [
-        ("第 1–7 讲", "推理地基", "加载、KV Cache、量化、PagedAttention", ACCENT),
-        ("第 8–15 讲", "无卡 CUDA", "PTX、SIMT、bank conflict、GEMM、FFmpeg", DIM),
-        ("第 16–18 讲", "性能与服务", "roofline、perf 火焰图、无 root 排障", ACCENT),
-        ("第 19–22 讲", "服务收口", "连续批处理、前缀缓存、容量规划、服务骨架", DIM),
-    ]
-    rows(d, items, 208)
-    footer(d, W, H, "01 / 03")
-    im.save(OUT / "ai-infra-map.png")
-    print("saved ai-infra-map.png")
-
-
 def diagram_lifecycle():
     W, H = 1080, 720
     im, d = canvas(W, H)
@@ -113,6 +100,5 @@ def diagram_jobs():
 
 
 if __name__ == "__main__":
-    diagram_map()
     diagram_lifecycle()
     diagram_jobs()
