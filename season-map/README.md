@@ -1,17 +1,17 @@
 # season-map：第二季导览篇的三张图、课程表与内存账速算器
 
-配套第二季第 0 讲《AI Infra 不训练模型：一个 0.5B 模型从文件到 token，要算 4 笔内存账》。
+配套第二季第 0 讲《文件才 469MiB，进程却占 958MiB：跑大模型的内存都花哪了？》。
 
 ## 内容
 
 | 文件 | 说明 |
 |---|---|
-| ai-infra-map.png | AI Infra 全景思维导图（六个分支对应六块内容） |
-| request-lifecycle.png | 一个请求的完整生命周期（六步 + 四块内存条） |
-| jobs-map.png | 三类岗位的技能矩阵 |
-| gen_diagrams.py | 三张图的生成脚本（PIL，深色科技风，与封面同族） |
+| ai-infra-map.png | 22 讲地图：四段的讲号与主题（极简风） |
+| request-lifecycle.png | 一个请求的六步（极简风） |
+| jobs-map.png | 三类岗位与对应讲号（极简风） |
+| gen_diagrams.py | 三张图的生成脚本（PIL；纯色底、无网格、最小字号 24px） |
 | courses.md | 第二季 23 讲课表（讲号/日期/标题/仓库目录） |
-| kv_bill.py | 四块内存账速算器（零依赖；权重 + KV + 计算缓冲 + 运行时 → 合计） |
+| kv_bill.cpp | 四块内存账速算器（C++17，零依赖；权重 + KV + 计算缓冲 + 运行时 → 合计） |
 
 ## 重新生成图
 
@@ -19,19 +19,20 @@
 python3 gen_diagrams.py
 ```
 
-依赖 Python 3 + Pillow；字体路径在脚本顶部（macOS 的 Hiragino Sans GB / Menlo），Linux 上换成 Noto Sans CJK 即可。
+依赖 Python 3 + Pillow；字体路径在脚本顶部（macOS 的 Hiragino Sans GB / Menlo），Linux 上换成 Noto Sans CJK 即可。图只在本机生成，读者不需要运行 Python。
 
 ## 说明
 
 图里的所有数字（134–145 t/s、38–43 t/s、463 MiB、12KB/token、384 MiB）都来自第 1、2 讲在同一台 4 核无 GPU 机器上的实测，不引网络图片。
 
-## 内存账速算器
+## 内存账速算器（C++）
 
 ```bash
-python3 kv_bill.py --weights 463 --ctx 32768 --kv-kb 12
+g++ -std=c++17 -O2 -Wall -Wextra -Werror kv_bill.cpp -o kv_bill
+./kv_bill --weights 463 --ctx 32768 --kv-kb 12
 ```
 
-输出（与导览篇正文一致）：
+输出（与导览篇正文一致，已与旧 Python 版逐字节核对）：
 
 ```text
 weights           463 MiB
