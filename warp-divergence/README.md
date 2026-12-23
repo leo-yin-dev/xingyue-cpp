@@ -10,7 +10,7 @@
 |---|---|
 | `divergence.cpp` | warp 模拟器：1 warp 指令 = 1 周期（与活跃 lane 数无关）；发散分支把不活跃一路压进分支栈串行执行 |
 | `bench_branch_cpu.cpp` | CPU 分支 vs 无分支（谓词化）实测 + 重排（计数+scatter）代价实测。v3：两路写不同数组，逼出真分支（v1 `s += p[i]?A:B` 被 g++/clang if-convert 成 cmove；v2 同地址 store 被 clang 合并成单条 store+cmove，均测不出惩罚） |
-| `kernels/*.cu` | 4 个真 kernel：`divergent`（if/else）、`predicated`（三元）、`switch8`（8 路 switch）、`table8`（__constant__ 查表） |
+| `kernels/*.cu` | 5 个真 kernel：`divergent`（if/else）、`predicated`（三元）、`switch8`（8 路 switch）、`table8`（__constant__ 查表）、`divergent_fat`（两路肥 body，逼出真分支） |
 
 ## 编译与运行
 
@@ -29,7 +29,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror bench_branch_cpu.cpp -o bench_branch_cp
 
 - 周期数是**模拟器输出**，不是真 GPU 测量。模型：每条指令 1 周期，与活跃 lane 数无关（lockstep）。
 - `RECONV` 是玩具 ISA 的显式收束指令：出栈 1 周期，栈空 no-op 也 1 周期（模型税）。发散版比 uniform 版多出的 `JMP+RECONV` 每路固定 2 周期，所以 K 小时 ratio < 2，K→∞ 才逼近 2×。
-- 真 PTX/SASS 证据在 `kernels/`：`nvcc -ptx` 看 `@%p1 bra` 与谓词版的无分支形态；`cuobjdump -sass` 看 sm_75 的真实收束指令（SSY/BRA）。
+- 真 PTX/SASS 证据在 `kernels/`：`nvcc -ptx` 看 `@%p1 bra` 与谓词版的无分支形态；`cuobjdump -sass` 看 sm_75 的真实收束指令（BSSY/BSYNC，分支同步栈）。
 
 ## 主要结论（素材/Day10 有完整 raw）
 
